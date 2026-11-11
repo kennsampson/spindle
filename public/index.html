@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spindle — a living shelf for your Discogs collection</title>
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<!--importmap-->
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three-addons/", "gsap": "./vendor/gsap/index.js" } }
+</script>
+<!--/importmap-->
+</head>
+<body data-view="shelf">
+  <canvas id="stage" aria-label="Collection wall. Drag to browse, select a cover to open it."></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="brand">
+    <button class="wordmark" id="home" aria-label="Spindle — back to the shelf"><i class="mark" aria-hidden="true"></i>Spindle</button>
+    <span class="mono" id="count"></span>
+  </header>
+
+  <aside class="obi" aria-hidden="true"><span id="obi"></span></aside>
+  <div class="hover-label" id="hoverLabel" aria-hidden="true"></div>
+
+  <nav class="dock" aria-label="Main">
+    <div class="seg" role="tablist">
+      <button data-view="shelf" class="on">Shelf</button>
+      <button data-view="wants">Wantlist</button>
+      <button data-view="stats">Stats</button>
+    </div>
+    <button class="dock-btn" id="btnFilter" aria-label="Sort and filter"><span id="filterIcon"></span><span class="lbl">Sort</span><b id="filterBadge" hidden></b></button>
+    <button class="dock-btn accent" id="btnAdd" aria-label="Add music"><span id="addIcon"></span><span class="lbl">Add</span></button>
+  </nav>
+
+  <section class="detail" id="detail" hidden aria-label="Release details"></section>
+  <aside class="drawer" id="filters" hidden aria-label="Sort and filter"></aside>
+  <section class="stats" id="stats" hidden aria-label="Stats"></section>
+  <div class="modal" id="modal" hidden></div>
+  <div class="empty" id="empty" hidden></div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp" hidden>
+
+  <div class="boot" id="boot"><i class="mark big" aria-hidden="true"></i><span class="mono">loading the shelf</span></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

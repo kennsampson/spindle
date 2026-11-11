@@ -1,0 +1,19 @@
+{
+  "name": "spindle",
+  "version": "1.0.0",
+  "description": "A living 3D shelf for your Discogs collection — Three.js, GSAP, Express.",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build:static": "node tools/build-static.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "gsap": "3.12.5",
+    "three": "0.160.0"
+  }
+}
